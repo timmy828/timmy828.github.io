@@ -78,7 +78,6 @@ a { color: inherit; text-decoration: none; }
 .masthead { border-bottom: 1px solid var(--line); }
 .masthead-inner, .masthead-actions, .brand { display: flex; align-items: center; }
 .masthead-inner { justify-content: space-between; min-height: 4.3rem; }
-.brand { gap: .65rem; font-weight: 720; letter-spacing: -.02em; }
 .brand img { display: block; border-radius: .75rem; }
 .masthead-actions { gap: 1.65rem; }
 .nav-link { font-size: .9rem; color: var(--muted); font-weight: 620; }
@@ -157,20 +156,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero-content { padding: 2rem clamp(2rem, 5.3vw, 4.85rem); }
-.hero-kicker {
-    display: flex;
-    align-items: center;
-    gap: .55rem;
-    margin-bottom: .85rem;
-    color: #d6e4d5;
-    font-size: .86rem;
-    font-weight: 620;
-    letter-spacing: .12em;
-}
-.hero-kicker span { width: 1.3rem; height: 1px; background: #caeca6; }
 .hero h1 { font-size: clamp(3.05rem, 6vw, 5rem); font-weight: 760; line-height: 1.04; letter-spacing: -.065em; }
 .hero h1 em { color: #d0efa6; font-style: normal; }
-.hero-description { margin-top: .9rem; color: #d6e5d9; font-size: 1rem; }
 .hero-action {
     display: inline-flex;
     align-items: center;
@@ -397,12 +384,11 @@ input::placeholder { color: var(--muted); opacity: 1; }
     .masthead-inner { min-height: 3.65rem; }
     .masthead-actions { gap: .8rem; }
     .nav-github { display: none; }
-    .hero { margin-top: .95rem; min-height: 20rem; border-radius: 1.35rem; align-items: end; }
+    .hero { margin-top: .95rem; min-height: 20rem; border-radius: 1.35rem; }
     .hero-content { padding: 1.5rem 1.25rem; }
     .hero-image { width: 100%; object-position: 58% 37%; }
     .hero::after { background: linear-gradient(90deg, #0a2119ef, #0a2119ad 43%, #0a21192b 80%), linear-gradient(0deg, #0a2119ca, transparent 70%); }
     .hero h1 { font-size: clamp(2.65rem, 10vw, 4rem); }
-    .hero-kicker { font-size: .8rem; }
     .utilities { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
     .web-search { grid-column: 1 / -1; min-height: 0; }
     .utility { padding: .88rem; }
