@@ -10,6 +10,8 @@
     --on-green: #fff;
     --focus: #4f7e53;
     --hover: #edf4e9;
+    --icon-surface-mix: 100%;
+    --icon-ink-mix: 100%;
     font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
 }
 
@@ -26,6 +28,8 @@
         --on-green: #172419;
         --focus: #bee690;
         --hover: #26392d;
+        --icon-surface-mix: 16%;
+        --icon-ink-mix: 32%;
     }
 }
 
@@ -41,6 +45,8 @@
     --on-green: #172419;
     --focus: #bee690;
     --hover: #26392d;
+    --icon-surface-mix: 16%;
+    --icon-ink-mix: 32%;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -95,33 +101,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 .theme-toggle:hover { background: var(--hover); }
-.theme-glyph {
-    display: block;
-    position: relative;
-    width: .9rem;
-    height: .9rem;
-    border-radius: 50%;
-    box-shadow: -.25rem .2rem 0 .02rem currentColor;
-    transform: translate(.12rem, -.1rem);
-}
-
-.theme-toggle[aria-pressed="true"] .theme-glyph {
-    width: .72rem;
-    height: .72rem;
-    border: 1.5px solid currentColor;
-    box-shadow: none;
-    transform: none;
-}
-
-.theme-toggle[aria-pressed="true"] .theme-glyph::after {
-    content: "";
-    position: absolute;
-    inset: -.35rem;
-    background: linear-gradient(currentColor, currentColor) center top / 1px 2px no-repeat,
-        linear-gradient(currentColor, currentColor) center bottom / 1px 2px no-repeat,
-        linear-gradient(currentColor, currentColor) left center / 2px 1px no-repeat,
-        linear-gradient(currentColor, currentColor) right center / 2px 1px no-repeat;
-}
 
 .hero {
     position: relative;
@@ -226,14 +205,24 @@ a { color: inherit; text-decoration: none; }
     font-size: .9rem;
 }
 #web-search input { flex: 1; padding: 0 .65rem; width: 0; }
+.select-control {
+    position: relative;
+    display: inline-flex;
+    color: var(--green);
+}
+.select-control:has(select[hidden]) { display: none; }
+.select-control .symbol-chevron {
+    position: absolute;
+    top: 50%;
+    right: .38rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
 #web-search select, #weather-city {
     appearance: none;
     padding: 0 1.55rem 0 .65rem;
     color: var(--green);
-    background:
-        linear-gradient(45deg, transparent 50%, currentColor 50%) right .8rem center / 4px 4px no-repeat,
-        linear-gradient(135deg, currentColor 50%, transparent 50%) right .57rem center / 4px 4px no-repeat,
-        var(--surface-alt);
+    background: var(--surface-alt);
 }
 input::placeholder { color: var(--muted); opacity: 1; }
 .search-submit, .empty-state button {
@@ -337,7 +326,10 @@ input::placeholder { color: var(--muted); opacity: 1; }
     border-radius: .7rem;
     background: var(--icon-bg);
     color: var(--icon-ink);
+    background: color-mix(in srgb, var(--icon-bg) var(--icon-surface-mix), var(--surface));
+    color: color-mix(in srgb, var(--icon-ink) var(--icon-ink-mix), var(--ink));
 }
+.theme-apple { --icon-ink: #31403c; --icon-bg: #ecf1ee; }
 .theme-microsoft { --icon-ink: #254c78; --icon-bg: #e8effa; }
 .theme-tesla { --icon-ink: #8b3643; --icon-bg: #f8eaec; }
 .theme-xiaomi { --icon-ink: #8f461a; --icon-bg: #f9ecdf; }
@@ -364,30 +356,38 @@ input::placeholder { color: var(--muted); opacity: 1; }
 .footer { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-block: 2.7rem 1.3rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .footer a:last-child { margin-left: auto; }
 
-.symbol { display: inline-block; flex: none; position: relative; font-style: normal; vertical-align: middle; }
-.symbol-search { width: .76rem; height: .76rem; border: 1.55px solid currentColor; border-radius: 50%; margin-right: .17rem; }
-.symbol-search::after { content: ""; position: absolute; width: .33rem; height: 1.5px; background: currentColor; right: -.28rem; bottom: -.1rem; transform: rotate(45deg); }
-.symbol-clock { width: .9rem; height: .9rem; border: 1.5px solid currentColor; border-radius: 50%; }
-.symbol-clock::after { content: ""; position: absolute; top: .15rem; left: .32rem; width: .23rem; height: .26rem; border: solid currentColor; border-width: 0 0 1px 1px; }
-.symbol-weather { width: .93rem; height: .48rem; border: 1.5px solid currentColor; border-radius: 1rem; margin-top: .23rem; }
-.symbol-weather::before { content: ""; position: absolute; top: -.32rem; left: .13rem; width: .45rem; height: .37rem; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 55% 55% 0 0; background: var(--surface); }
-.symbol-grid, .symbol-windows {
-    width: .92rem;
-    height: .92rem;
-    background: linear-gradient(currentColor, currentColor) left top / 40% 40% no-repeat,
-        linear-gradient(currentColor, currentColor) right top / 40% 40% no-repeat,
-        linear-gradient(currentColor, currentColor) left bottom / 40% 40% no-repeat,
-        linear-gradient(currentColor, currentColor) right bottom / 40% 40% no-repeat;
+/* The alpha mask contains fourteen square glyphs in a single column. */
+.symbol {
+    display: inline-block;
+    flex: none;
+    width: var(--icon-size, 1.15rem);
+    height: var(--icon-size, 1.15rem);
+    background-color: currentColor;
+    mask-image: url("interface-icons.png");
+    mask-size: 100% 1400%;
+    mask-position: 0 calc(var(--icon-row) * 100% / 13);
+    mask-repeat: no-repeat;
 }
-.symbol-apple { width: .98rem; height: .81rem; margin-top: .15rem; background: currentColor; border-radius: 42% 43% 43% 43% / 45% 45% 59% 59%; }
-.symbol-apple::before { content: ""; position: absolute; width: .4rem; height: .26rem; top: -.27rem; left: .45rem; border-radius: 95% 0 95% 0; background: currentColor; transform: rotate(-20deg); }
-.symbol-apple::after { content: ""; position: absolute; width: .34rem; height: .34rem; top: .06rem; right: -.1rem; border-radius: 50%; background: var(--icon-bg); }
-.symbol-tesla { font: 750 1.15rem/1 system-ui, sans-serif; }
-.symbol-xiaomi { font: 750 .95rem/1 system-ui, sans-serif; letter-spacing: -.06em; }
-.symbol-play { width: 1.03rem; height: .78rem; border: 1.5px solid currentColor; border-radius: .25rem; }
-.symbol-play::after { content: ""; position: absolute; left: .34rem; top: .15rem; border: .17rem solid transparent; border-left: .25rem solid currentColor; }
-.symbol-bag { width: .86rem; height: .75rem; margin-top: .16rem; border: 1.5px solid currentColor; border-radius: .16rem; }
-.symbol-bag::before { content: ""; position: absolute; width: .41rem; height: .32rem; top: -.32rem; left: .13rem; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 70% 70% 0 0; }
+.theme-toggle .symbol { --icon-size: 1.3rem; }
+.category-icon .symbol { --icon-size: 1.45rem; }
+.symbol-theme { --icon-row: 0; }
+.theme-toggle[aria-pressed="true"] .symbol-theme { --icon-row: 1; }
+.symbol-grid { --icon-row: 2; }
+.symbol-search { --icon-row: 3; }
+.symbol-clock { --icon-row: 4; }
+.symbol-weather { --icon-row: 5; }
+.symbol-apple { --icon-row: 6; }
+.symbol-windows { --icon-row: 7; }
+.symbol-tesla { --icon-row: 8; }
+.symbol-xiaomi { --icon-row: 9; }
+.symbol-play { --icon-row: 10; }
+.symbol-bag { --icon-row: 11; }
+.symbol-globe { --icon-row: 12; }
+.symbol-chevron { --icon-row: 13; --icon-size: .95rem; }
+
+@media (forced-colors: active) {
+    .symbol { forced-color-adjust: none; background-color: ButtonText; }
+}
 
 @media (min-width: 60rem) {
     .category-grid { align-items: stretch; }
@@ -403,7 +403,6 @@ input::placeholder { color: var(--muted); opacity: 1; }
     .shell { width: calc(100% - 2rem); }
     .masthead-inner { min-height: 3.65rem; }
     .masthead-actions { gap: .8rem; }
-    .nav-github { display: none; }
     .hero { margin-top: .95rem; min-height: 20rem; border-radius: 1.35rem; }
     .hero-content { padding: 1.5rem 1.25rem; }
     .hero-image { width: 100%; object-position: 58% 37%; }
