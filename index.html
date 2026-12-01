@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#f7f8f4">
     <title>小何才露尖尖角 · 网址导航</title>
     <link rel="icon" href="favicon.png?v=lotus" type="image/png">
-    <link rel="stylesheet" href="style.css?v=editorial">
+    <link rel="stylesheet" href="style.css?v=header">
     <script>
         try {
             const preferred = localStorage.getItem('hhw-theme');
@@ -21,45 +21,36 @@
 </head>
 <body id="top">
     <a class="skip-link" href="#directory">跳到网址导航</a>
-    <header class="masthead">
-        <div class="shell masthead-inner">
+    <header class="page-header shell" aria-labelledby="hero-title">
+        <div class="page-heading">
             <a class="brand" href="#top" aria-label="回到页首">
                 <img src="favicon.png?v=lotus" width="36" height="36" alt="">
             </a>
-            <button class="theme-toggle" type="button" id="theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>
-                <span class="symbol symbol-theme" aria-hidden="true"></span>
-            </button>
-        </div>
-    </header>
-    <main class="shell">
-        <section class="hero" aria-labelledby="hero-title">
             <h1 id="hero-title"><span>小何才露</span><em>尖尖角</em></h1>
-            <figure class="hero-art">
-                <img class="hero-image" src="lotus.jpg" alt="" width="1400" height="933" fetchpriority="high">
-            </figure>
-            <section class="web-search" aria-labelledby="web-title">
-                <h2 class="sr-only" id="web-title">网页搜索</h2>
-                <form id="web-search" action="https://www.bing.com/search" method="get" target="_blank" rel="noopener">
-                    <label class="sr-only" for="engine">搜索引擎</label>
-                    <span class="select-control">
-                        <select id="engine" hidden>
-                            <option value="bing">必应</option>
-                            <option value="baidu">百度</option>
-                            <option value="google">谷歌</option>
-                        </select>
-                        <span class="symbol symbol-chevron" aria-hidden="true"></span>
-                    </span>
-                    <label class="sr-only" for="web-query">网页搜索关键词</label>
-                    <span class="web-query-field">
-                        <span class="symbol symbol-search" aria-hidden="true"></span>
-                        <input id="web-query" name="q" type="search" placeholder="搜索网页" required>
-                    </span>
-                    <button class="search-submit" type="submit">搜索</button>
-                </form>
-            </section>
-            <a class="hero-action" href="#directory"><span class="symbol symbol-grid" aria-hidden="true"></span> 浏览网址</a>
+        </div>
+        <button class="theme-toggle" type="button" id="theme-toggle" aria-label="深色模式" aria-pressed="false" hidden>
+            <span class="symbol symbol-theme" aria-hidden="true"></span>
+        </button>
+        <section class="web-search" aria-labelledby="web-title">
+            <h2 class="sr-only" id="web-title">网页搜索</h2>
+            <form id="web-search" action="https://www.bing.com/search" method="get" target="_blank" rel="noopener">
+                <label class="sr-only" for="engine">搜索引擎</label>
+                <span class="select-control">
+                    <select id="engine" hidden>
+                        <option value="bing">必应</option>
+                        <option value="baidu">百度</option>
+                        <option value="google">谷歌</option>
+                    </select>
+                    <span class="symbol symbol-chevron" aria-hidden="true"></span>
+                </span>
+                <label class="sr-only" for="web-query">网页搜索关键词</label>
+                <span class="web-query-field">
+                    <span class="symbol symbol-search" aria-hidden="true"></span>
+                    <input id="web-query" name="q" type="search" placeholder="搜索网页" required>
+                </span>
+                <button class="search-submit" type="submit">搜索</button>
+            </form>
         </section>
-
         <div class="utilities">
             <section class="utility clock" aria-labelledby="clock-title">
                 <h2 class="sr-only" id="clock-title">本地时间</h2>
@@ -100,7 +91,9 @@
                 <noscript><p class="utility-note">请启用 JavaScript 查看天气。</p></noscript>
             </section>
         </div>
-
+        <a class="browse-link" href="#directory"><span class="symbol symbol-grid" aria-hidden="true"></span> 浏览网址</a>
+    </header>
+    <main class="shell">
         <section id="directory" class="directory" aria-labelledby="directory-title">
             <div class="directory-head">
                 <div>
