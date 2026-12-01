@@ -165,6 +165,7 @@ filterControls.hidden = false;
 document.querySelector('#directory-search').hidden = false;
 
 const weatherButton = document.querySelector('#weather-button');
+const weatherCity = document.querySelector('#weather-city');
 const weatherTemp = document.querySelector('#weather-temp');
 const weatherStatus = document.querySelector('#weather-status');
 const weatherNames = new Map([
@@ -175,78 +176,67 @@ const weatherNames = new Map([
     [61, '小雨'], [63, '中雨'], [65, '大雨'], [66, '小冻雨'], [67, '强冻雨'],
     [71, '小雪'], [73, '中雪'], [75, '大雪'], [77, '雪粒'],
     [80, '小阵雨'], [81, '阵雨'], [82, '强阵雨'], [85, '小阵雪'], [86, '强阵雪'],
-    [95, '雷暴'], [96, '雷暴伴冰雹'], [99, '雷暴伴冰雹']
+    [95, '雷暴'], [96, '雷暴伴冰雹'], [97, '强雷暴'], [99, '雷暴伴冰雹']
 ]);
-let weatherCoordinates;
-let weatherPending = false;
-
-function locate() {
-    return new Promise((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(
-            ({ coords }) => resolve({
-                latitude: coords.latitude.toFixed(2),
-                longitude: coords.longitude.toFixed(2)
-            }),
-            reject,
-            { timeout: 10000, maximumAge: 10 * 60 * 1000 }
-        );
-    });
-}
+let weatherRequest;
+let displayedCity = '';
 
 async function updateWeather() {
-    if (weatherPending) return;
-    weatherPending = true;
-    weatherButton.setAttribute('aria-disabled', 'true');
-    if (!weatherButton.hidden) {
+    weatherRequest?.abort();
+    const request = new AbortController();
+    weatherRequest = request;
+    const { value, dataset: coordinates } = weatherCity.selectedOptions[0];
+    const timeout = setTimeout(() => request.abort(), 9000);
+
+    if (displayedCity !== value) {
+        weatherTemp.hidden = true;
         weatherStatus.textContent = '正在获取天气…';
-        weatherStatus.hidden = false;
     }
+    weatherStatus.hidden = false;
+    if (document.activeElement === weatherButton) weatherCity.focus({ preventScroll: true });
+    weatherButton.hidden = true;
 
     try {
-        weatherCoordinates ||= await locate();
         const endpoint = new URL('https://api.open-meteo.com/v1/forecast');
         endpoint.search = new URLSearchParams({
-            ...weatherCoordinates,
+            latitude: coordinates.latitude,
+            longitude: coordinates.longitude,
             current: 'temperature_2m,weather_code'
         });
-        const response = await fetch(endpoint, { signal: AbortSignal.timeout(10000) });
+        const response = await fetch(endpoint, { signal: request.signal });
         if (!response.ok) throw new Error('Weather request failed');
         const { current } = await response.json();
         if (!Number.isFinite(current?.temperature_2m)) throw new Error('Missing temperature');
+        if (weatherRequest !== request) return;
 
-        weatherTemp.textContent = Math.round(current.temperature_2m) + '°C';
+        displayedCity = value;
+        weatherTemp.textContent = String(Math.round(current.temperature_2m)) + '°C';
         weatherTemp.hidden = false;
-        weatherStatus.textContent = weatherNames.get(current.weather_code) || '当前位置';
-        weatherStatus.hidden = false;
-        if (document.activeElement === weatherButton) {
-            const reading = document.querySelector('#weather-reading');
-            reading.tabIndex = -1;
-            reading.focus({ preventScroll: true });
-        }
-        weatherButton.hidden = true;
-    } catch (error) {
-        if (weatherTemp.hidden) {
-            weatherStatus.textContent = error?.code === 1 ? '请允许浏览器访问位置。' : '暂时无法获取天气。';
-            weatherStatus.hidden = false;
-            weatherButton.textContent = '重试';
-        } else {
-            weatherStatus.textContent = '更新失败，显示上次天气';
-        }
+        weatherStatus.textContent = weatherNames.get(current.weather_code) || '暂无天气描述';
+    } catch {
+        if (weatherRequest !== request) return;
+        weatherStatus.textContent = weatherTemp.hidden ? '天气暂不可用' : '显示上次天气';
+        weatherButton.hidden = false;
     } finally {
-        weatherButton.removeAttribute('aria-disabled');
-        weatherPending = false;
+        clearTimeout(timeout);
+        if (weatherRequest === request) weatherRequest = undefined;
     }
 }
 
-if (navigator.geolocation) {
-    weatherButton.hidden = false;
-    weatherButton.addEventListener('click', updateWeather);
-    setInterval(() => {
-        if (!weatherButton.hidden || document.hidden) return;
-        weatherCoordinates = undefined;
-        updateWeather();
-    }, 30 * 60 * 1000);
-} else {
-    weatherStatus.textContent = '当前浏览器无法定位。';
-    weatherStatus.hidden = false;
-}
+try {
+    const city = localStorage.getItem('hhw-weather-city');
+    if (Array.from(weatherCity.options).some((option) => option.value === city)) weatherCity.value = city;
+} catch {}
+
+weatherCity.addEventListener('change', () => {
+    try {
+        localStorage.setItem('hhw-weather-city', weatherCity.value);
+    } catch {}
+    updateWeather();
+});
+weatherButton.addEventListener('click', updateWeather);
+weatherCity.hidden = false;
+updateWeather();
+setInterval(() => {
+    if (!document.hidden) updateWeather();
+}, 30 * 60 * 1000);

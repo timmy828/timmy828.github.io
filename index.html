@@ -65,12 +65,29 @@
                 <time id="clock-date" class="utility-note"></time>
             </section>
             <section class="utility weather" aria-labelledby="weather-title">
-                <h2 id="weather-title"><span class="symbol symbol-weather" aria-hidden="true"></span> 当前天气</h2>
+                <div class="weather-head">
+                    <h2 id="weather-title"><span class="symbol symbol-weather" aria-hidden="true"></span> 当前天气</h2>
+                    <label class="sr-only" for="weather-city">天气城市</label>
+                    <select id="weather-city" hidden>
+                        <option value="shanghai" data-latitude="31.23" data-longitude="121.47">上海</option>
+                        <option value="beijing" data-latitude="39.90" data-longitude="116.41">北京</option>
+                        <option value="guangzhou" data-latitude="23.13" data-longitude="113.26">广州</option>
+                        <option value="shenzhen" data-latitude="22.54" data-longitude="114.06">深圳</option>
+                        <option value="hangzhou" data-latitude="30.27" data-longitude="120.16">杭州</option>
+                        <option value="nanjing" data-latitude="32.06" data-longitude="118.80">南京</option>
+                        <option value="chengdu" data-latitude="30.57" data-longitude="104.07">成都</option>
+                        <option value="chongqing" data-latitude="29.56" data-longitude="106.55">重庆</option>
+                        <option value="wuhan" data-latitude="30.59" data-longitude="114.31">武汉</option>
+                        <option value="xian" data-latitude="34.34" data-longitude="108.94">西安</option>
+                        <option value="hongkong" data-latitude="22.32" data-longitude="114.17">香港</option>
+                        <option value="taipei" data-latitude="25.03" data-longitude="121.57">台北</option>
+                    </select>
+                </div>
                 <div class="weather-reading" id="weather-reading" aria-live="polite">
                     <span id="weather-temp" class="utility-value" hidden></span>
                     <span id="weather-status" class="utility-note" hidden></span>
                 </div>
-                <button class="weather-button" type="button" id="weather-button" hidden>查看当地天气</button>
+                <button class="weather-button" type="button" id="weather-button" hidden>重试</button>
                 <noscript><p class="utility-note">请启用 JavaScript 查看天气。</p></noscript>
             </section>
         </div>
@@ -314,7 +331,7 @@
     </main>
     <footer class="shell footer">
         <span>小何才露尖尖角</span>
-        <a href="https://open-meteo.com/">天气数据来自 Open-Meteo</a>
+        <a href="https://open-meteo.com/en/docs#current=temperature_2m,weather_code">天气数据来自 Open-Meteo</a>
         <a href="#top">回到顶部</a>
     </footer>
 </body>
