@@ -8,7 +8,7 @@ function syncTheme() {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
     themeToggle.setAttribute('aria-pressed', String(dark));
     themeToggle.title = dark ? '切换为浅色' : '切换为深色';
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#111b16' : '#f4f6ef';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#111814' : '#f7f8f4';
 }
 
 themeToggle.addEventListener('click', () => {
